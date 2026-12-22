@@ -16,7 +16,6 @@ links.forEach(l => l.onclick = e => {
 
 // site.js에 적은 정보만 표시
 if (S.kakao) document.querySelectorAll('.kakao').forEach(a => { a.href = S.kakao; a.target = '_blank'; a.rel = 'noopener'; });
-if (S.teacher?.length) { $('teacher').hidden = false; $('tname').textContent = S.teacherName || ''; for (const t of S.teacher) { const li = document.createElement('li'); li.textContent = t; $('tlist').append(li); } }
 const info = [S.phone, S.email, S.blog].filter(Boolean).join('  |  ');
 if (info) { $('info').textContent = info; $('info').hidden = false; }
 if (S.business) { $('biz').textContent = S.business; $('biz').hidden = false; }
