@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8">
+<title>작품 체험 | 코딩루틴</title><link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://coding-routine.github.io/samples.html"><meta property="og:url" content="https://coding-routine.github.io/samples.html"><meta property="og:image" content="https://coding-routine.github.io/img/og.png"><meta property="og:title" content="코딩루틴 작품 체험"><meta property="og:description" content="감염병 확산, 기온 변화, 모의 주식, 퀴즈를 직접 눌러보세요.">
+<meta name="claude:search" content="예비 고1 학생과 학부모가 파이썬으로 무엇을 만들 수 있는지 직접 눌러보는 체험 페이지. 감염병 확산 시뮬레이션, 서울 기온 변화 그래프, 가상 모의 주식 투자, 과목별 퀴즈와 오답노트가 들어 있다. 주황색 화면에 각 샘플의 파이썬 코드와 탐구 질문 예시가 함께 있다. 코딩 포트폴리오, 학생 프로젝트 데모.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#17202b,#eef1f5);--sub:light-dark(#55606d,#a9b3bf);--line:light-dark(#dfe3e8,#363b43);--panel:light-dark(#fff,#191919);--soft:light-dark(#f3f5f7,#25282d);
+--blue:#ff5a2e;--yel:#17181c;--pale:#ffe8df;--btn:#17181c;--btnink:#fff;
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--up:light-dark(#d32f3a,#ff7b80);--down:light-dark(#1f66c4,#74b0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:20px}
+p{margin:0;max-width:46em}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100% - 1160px)/2))}
+.blue{background:var(--blue);color:#17181c}.pale{background:var(--pale)}.yel{background:var(--yel);color:#fff}
+.head{display:grid;gap:10px;margin-bottom:22px;font-size:17px}
+nav{background:var(--yel);position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:4px max(8px,calc((100% - 1176px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:6px}nav a:hover{text-decoration:underline}
+.app{background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:0 10px 28px #0003;padding:clamp(14px,2.4vw,26px);display:grid;gap:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.col{display:grid;gap:14px;align-content:start}
+canvas{width:100%;aspect-ratio:5/3;background:var(--soft);border-radius:8px;display:block}
+svg{width:100%;display:block;touch-action:pan-y}
+svg text{fill:var(--sub);font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+button,select,input[type=number]{font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 14px}
+button{cursor:pointer}button.main{background:var(--btn);color:var(--btnink);border-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+input[type=range]{width:100%;height:32px;accent-color:var(--btn);margin:0}
+label{display:block}label b{float:right}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nums div{font-size:14px;color:var(--sub)}.nums b{display:block;font-weight:800;font-size:clamp(20px,2.6vw,29px);line-height:1.2;letter-spacing:-.02em;color:var(--ink);overflow-wrap:normal}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--sub)}.blue .out .note{color:#fff}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.out h3{margin-bottom:6px}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+pre{background:#101820;color:#e8eef4;border-radius:8px;padding:16px;overflow:auto;max-height:440px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;word-break:normal;overflow-wrap:normal}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#101820;color:#fff;padding:6px 10px;border-radius:6px;font-size:14px;line-height:1.4;white-space:pre-line;display:none}
+.stripes{display:flex;height:96px;border-radius:8px;overflow:hidden}.stripes i{flex:1}
+.cos{display:grid;gap:8px}.cos button{display:flex;justify-content:space-between;text-align:left;width:100%;gap:8px}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+.news{background:var(--pale);border-radius:8px;padding:10px 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opts button{min-height:60px;text-align:left}
+.opts .ok{background:#0b7a5c;color:#fff;opacity:1}.opts .no{background:#b3372f;color:#fff;opacity:1}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--s1)}
+.bar{display:grid;grid-template-columns:3em 1fr 5.5em;gap:10px;align-items:center}.bar span{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.bar span i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.wrong{border-top:1px solid var(--line);padding:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.scroll{overflow:auto;max-height:300px}
+ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;list-style:none;margin:0 0 26px}
+@media(max-width:760px){.two,.out,ol{grid-template-columns:minmax(0,1fr)}.out{gap:16px}ol{gap:14px}.opts{grid-template-columns:minmax(0,1fr)}.opts button{min-height:48px}}
+</style></head><body>
+<nav aria-label="샘플 바로가기"><a href="index.html" style="color:#ff8a69">코딩루틴 홈</a><a href="#virus">감염병 확산</a><a href="#climate">기온 변화</a><a href="#stock">모의 주식</a><a href="#quiz">퀴즈</a><a href="#record">학교 활동 연결</a></nav>
+
+<section class="band blue" id="virus">
+<div class="head"><h1>파이썬을 배우면 이런&nbsp;걸 만들 수 있어요</h1><p>네 가지 샘플을 직접 눌러보세요. 첫 번째는 감염병 확산 시뮬레이션입니다. 점 하나가 한 사람이고, 이동을 줄이면 결과가 어떻게 달라지는지 볼 수 있어요.</p></div>
+<div class="app two"><div class="col"><canvas id="cv" role="img" aria-label="사람을 뜻하는 점들이 움직이며 감염이 퍼지는 화면"></canvas>
+<div class="key"><span><i style="background:var(--s1)"></i>건강 <b id="nS"></b></span><span><i style="background:var(--s2)"></i>감염 <b id="nI"></b></span><span><i style="background:var(--s3)"></i>회복 <b id="nR"></b></span></div></div>
+<div class="col"><div class="row"><button class="main" id="vplay">멈추기</button><button id="vreset">처음부터</button></div>
+<label>만났을 때 감염될 확률 <b id="ochance"></b><input type="range" id="chance" min="5" max="100" step="5" value="50"></label>
+<label>이동을 줄인 사람 <b id="ostay"></b><input type="range" id="stay" min="0" max="90" step="10" value="0"></label>
+<label>회복까지 걸리는 날 <b id="orec"></b><input type="range" id="rec" min="3" max="20" value="8"></label>
+<div><b id="vday"></b><svg id="vchart" height="130" role="img" aria-label="날짜별 감염자 수 그래프"></svg></div>
+<p class="note" id="vsum" aria-live="off"></p></div></div>
+<div class="out"><div><h3>배우는 것</h3><p>반복문, 조건문, 확률, 애니메이션</p></div><div><h3>탐구 질문 예시</h3><p>몇 %가 이동을 줄여야 동시에 아픈 사람이 절반으로 줄어들까?</p></div><div><h3>이어지는 과목</h3><p>생명과학, 수학(확률), 보건. 의학·생명 계열에 관심 있는 학생에게 어울려요.</p></div></div>
+<details><summary>학생이 작성할 파이썬 코드 보기</summary><pre>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import streamlit as st
+
+st.title(&quot;감염병 확산 시뮬레이션&quot;)
+chance = st.slider(&quot;만났을 때 감염될 확률(%)&quot;, 5, 100, 40)
+stay = st.slider(&quot;이동을 줄인 사람(%)&quot;, 0, 90, 0)
+days = st.slider(&quot;회복까지 걸리는 날&quot;, 3, 20, 8)
+
+if st.button(&quot;시작&quot;):
+    N = 200
+    pos = np.random.rand(N, 2) * 100          # 사람들의 위치
+    move = np.random.rand(N) &gt; stay / 100     # 움직이는 사람인가?
+    state = np.zeros(N, dtype=int)            # 0 건강, 1 감염, 2 회복
+    sick_days = np.zeros(N)
+    state[:3] = 1                             # 처음 감염자 3명
+
+    picture, graph = st.empty(), st.empty()
+    history = []
+
+    for day in range(60):
+        # 1) 움직이기
+        step = np.random.normal(0, 4, (N, 2))
+        pos[move] = np.clip(pos[move] + step[move], 0, 100)
+
+        # 2) 가까이 있으면 확률에 따라 감염
+        for i in np.where(state == 1)[0]:
+            distance = np.sqrt(((pos - pos[i]) ** 2).sum(axis=1))
+            near = (distance &lt; 6) &amp; (state == 0)
+            state[near &amp; (np.random.rand(N) &lt; chance / 100)] = 1
+
+        # 3) 시간이 지나면 회복
+        sick_days[state == 1] += 1
+        state[sick_days &gt;= days] = 2
+
+        # 4) 그리기
+        colors = np.array([&quot;#257de0&quot;, &quot;#f47230&quot;, &quot;#00b894&quot;])[state]
+        fig, ax = plt.subplots(figsize=(7, 4))
+        ax.scatter(pos[:, 0], pos[:, 1], c=colors)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        picture.pyplot(fig)
+        plt.close(fig)
+
+        history.append([(state == s).sum() for s in range(3)])
+        graph.line_chart(pd.DataFrame(history, columns=[&quot;건강&quot;, &quot;감염&quot;, &quot;회복&quot;]))
+        if (state == 1).sum() == 0:
+            break
+
+    most = max(row[1] for row in history)
+    st.success(f&quot;가장 많을 때 {most}명이 동시에 감염됐어요.&quot;)
+</pre></details>
+</section>
+
+<section class="band" id="climate">
+<div class="head"><h2>서울의 최근 10년은 1960년대보다 <span id="cdiff"></span>℃ 따뜻했어요</h2><p>실제 날씨 자료 24,000여 일치를 정리한 데이터 분석입니다. 줄무늬 하나가 한 해이고, 붉을수록 더운 해예요.</p></div>
+<div class="app"><div><div class="stripes" id="stripes" role="img" aria-label="1960년부터 2025년까지 연평균 기온을 색으로 나타낸 줄무늬. 최근으로 올수록 붉다"></div><div class="row note" style="justify-content:space-between"><span>1960년</span><span>2025년</span></div></div>
+<div class="row" id="citems"></div>
+<svg id="cchart" height="290" role="img" aria-label="연도별 기온 변화 그래프"></svg>
+<div class="two"><div class="nums" id="cnums"></div><label>시작 연도 <b id="ostart"></b><input type="range" id="start" min="1960" max="2005" step="5" value="1960"></label></div>
+<p class="note">자료: Open-Meteo 과거 기상 자료(재분석), 서울 종로구 부근, 1960~2025년. 여러 관측을 모아 계산한 값이라 기상청 공식 관측값과 다를 수 있습니다. 겨울은 같은 해의 1·2·12월입니다.</p>
+<details style="margin:0"><summary>표로 보기</summary><div class="scroll"><table id="ctable"></table></div></details></div>
+<div class="out"><div><h3>배우는 것</h3><p>공공 데이터 찾기, 표 정리(pandas), 그래프, 추세선</p></div><div><h3>탐구 질문 예시</h3><p>여름과 겨울 중 어느 계절이 더 빨리 따뜻해지고 있을까?</p></div><div><h3>이어지는 과목</h3><p>통합과학, 지구과학, 수학(일차함수). 환경·데이터 계열에 어울려요.</p></div></div>
+<details><summary>학생이 작성할 파이썬 코드 보기</summary><pre>from pathlib import Path
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+st.title(&quot;서울은 정말 더워졌을까?&quot;)
+file = Path(__file__).parent.parent / &quot;seoul_temp.csv&quot;
+data = pd.read_csv(file, index_col=&quot;연도&quot;)
+
+item = st.selectbox(&quot;무엇을 볼까요?&quot;, data.columns)
+start = st.slider(&quot;시작 연도&quot;, 1960, 2005, 1960)
+data = data.loc[start:]
+
+# 추세선: 점들 사이를 가장 잘 지나는 직선 (수학의 일차함수)
+slope, intercept = np.polyfit(data.index, data[item], 1)
+chart = data[[item]].copy()
+chart[&quot;추세선&quot;] = slope * data.index + intercept
+chart.index = chart.index.astype(str)
+st.line_chart(chart)
+
+unit = &quot;일&quot; if item == &quot;30도이상일수&quot; else &quot;℃&quot;
+st.metric(&quot;10년마다 변한 양&quot;, f&quot;{slope * 10:+.2f}{unit}&quot;)
+st.caption(&quot;자료: Open-Meteo 과거 기상(ERA5 등 재분석) 자료. 기상청 관측값과 다를 수 있습니다.&quot;)
+</pre></details>
+</section>
+
+<section class="band pale" id="stock">
+<div class="head"><h2>가상 돈 100만 원으로 해보는 모의 주식</h2><p>종목을 고르고 사고팔면서 날짜를 넘겨보세요. 회사, 뉴스, 가격은 모두 컴퓨터가 만든 가상의 것입니다.</p></div>
+<div class="app"><div class="nums" id="snums"></div>
+<div class="two"><div class="col"><h3 id="sname"></h3><svg id="schart" height="260" role="img" aria-label="선택한 가상 종목의 가격 그래프"></svg><p class="news" id="snews"></p></div>
+<div class="col"><div class="cos" id="cos"></div>
+<label for="qty">수량(주)</label><div class="row"><input type="number" id="qty" min="1" max="999" value="5" style="width:90px"><button id="buy">사기</button><button id="sell">팔기</button></div>
+<div class="row"><button class="main" id="next">다음 날</button><button id="next10">10일 뒤</button><button id="sreset">초기화</button></div>
+<p class="note" id="smsg" role="status"></p></div></div></div>
+<div class="out"><div><h3>배우는 것</h3><p>변수와 함수, 난수, 수익률 계산, 버튼이 있는 화면</p></div><div><h3>탐구 질문 예시</h3><p>한 종목에 모두 투자할 때와 나눠서 투자할 때, 결과의 흔들림은 얼마나 다를까?</p></div><div><h3>이어지는 과목</h3><p>통합사회, 경제, 확률과 통계. 경영·경제 계열에 어울려요.</p></div></div>
+<details><summary>학생이 작성할 파이썬 코드 보기</summary><pre>import random
+import pandas as pd
+import streamlit as st
+
+st.title(&quot;모의 주식 투자&quot;)
+st.caption(&quot;회사와 가격은 모두 가상입니다.&quot;)
+me = st.session_state            # 화면이 바뀌어도 기억하는 저장소
+
+if &quot;cash&quot; not in me:
+    me.cash = 1_000_000
+    me.count = 0
+    me.prices = [10_000]
+
+price = me.prices[-1]
+
+if st.button(&quot;다음 날&quot;):
+    change = random.gauss(0.001, 0.025)      # 하루 변화율(정규분포)
+    price = round(price * (1 + change))
+    me.prices.append(price)
+
+amount = st.number_input(&quot;몇 주?&quot;, 1, 100, 10)
+buy, sell = st.columns(2)
+
+if buy.button(&quot;사기&quot;):
+    if me.cash &gt;= price * amount:
+        me.cash -= price * amount
+        me.count += amount
+    else:
+        st.error(&quot;돈이 부족해요.&quot;)
+
+if sell.button(&quot;팔기&quot;):
+    if me.count &gt;= amount:
+        me.cash += price * amount
+        me.count -= amount
+    else:
+        st.error(&quot;가진 주식이 부족해요.&quot;)
+
+total = me.cash + me.count * price
+profit = (total - 1_000_000) / 1_000_000 * 100
+
+a, b, c = st.columns(3)
+a.metric(&quot;현재 가격&quot;, f&quot;{price:,}원&quot;)
+b.metric(&quot;가진 주식&quot;, f&quot;{me.count}주&quot;)
+c.metric(&quot;전체 자산&quot;, f&quot;{total:,}원&quot;, f&quot;{profit:+.2f}%&quot;)
+st.line_chart(pd.DataFrame({&quot;가격&quot;: me.prices}))
+</pre></details>
+</section>
+
+<section class="band blue" id="quiz">
+<div class="head"><h2>틀린 문제를 모아주는 나만의 퀴즈</h2><p>학생이 직접 문제를 넣어 시험공부에 쓸 수 있는 앱입니다. 다 풀면 과목별 정답률과 오답노트가 나와요.</p></div>
+<div class="app" id="qapp"></div>
+<div class="out"><div><h3>배우는 것</h3><p>리스트와 딕셔너리, 채점 규칙, 결과 저장과 정리</p></div><div><h3>탐구 질문 예시</h3><p>틀린 문제만 다시 풀면 전체를 다시 푸는 것보다 점수가 더 오를까?</p></div><div><h3>이어지는 과목</h3><p>모든 과목과 정보. 코딩을 처음 배우는 학생의 첫 작품으로 좋아요.</p></div></div>
+<details><summary>학생이 작성할 파이썬 코드 보기</summary><pre>import pandas as pd
+import streamlit as st
+
+st.title(&quot;나만의 퀴즈&quot;)
+
+# 과목, 문제, 보기, 정답  → 여기에 내 문제를 추가하면 돼요!
+questions = [
+    (&quot;수학&quot;, &quot;x² - 5x + 6 = 0의 두 근의 합은?&quot;, [&quot;-5&quot;, &quot;1&quot;, &quot;5&quot;, &quot;6&quot;], &quot;5&quot;),
+    (&quot;과학&quot;, &quot;질량 2kg 물체에 10N의 힘을 주면 가속도는?&quot;,
+     [&quot;2 m/s²&quot;, &quot;5 m/s²&quot;, &quot;12 m/s²&quot;, &quot;20 m/s²&quot;], &quot;5 m/s²&quot;),
+    (&quot;사회&quot;, &quot;공급은 그대로인데 수요가 늘면 가격은?&quot;,
+     [&quot;내린다&quot;, &quot;그대로다&quot;, &quot;오른다&quot;, &quot;0이 된다&quot;], &quot;오른다&quot;),
+    (&quot;정보&quot;, &quot;print(7 // 2)의 결과는?&quot;, [&quot;3&quot;, &quot;3.5&quot;, &quot;4&quot;, &quot;1&quot;], &quot;3&quot;),
+]
+
+answers = []
+with st.form(&quot;quiz&quot;):
+    for number, (subject, question, choices, _) in enumerate(questions, 1):
+        answers.append(st.radio(f&quot;문제 {number} [{subject}] {question}&quot;, choices))
+    done = st.form_submit_button(&quot;채점하기&quot;)
+
+if done:
+    result = pd.DataFrame(questions, columns=[&quot;과목&quot;, &quot;문제&quot;, &quot;보기&quot;, &quot;정답&quot;])
+    result[&quot;내 답&quot;] = answers
+    result[&quot;맞음&quot;] = result[&quot;정답&quot;] == result[&quot;내 답&quot;]
+
+    score = result[&quot;맞음&quot;].sum()
+    st.header(f&quot;{len(questions)}문제 중 {score}문제 정답!&quot;)
+    st.bar_chart(result.groupby(&quot;과목&quot;)[&quot;맞음&quot;].mean() * 100)
+
+    wrong = result[~result[&quot;맞음&quot;]]
+    if len(wrong) &gt; 0:
+        st.subheader(&quot;오답노트&quot;)
+        st.table(wrong[[&quot;문제&quot;, &quot;내 답&quot;, &quot;정답&quot;]])
+</pre></details>
+</section>
+
+<section class="band yel" id="record">
+<div class="head"><h2>학교 활동으로 이어지는 순서</h2></div>
+<ol><li><h3>궁금한 것 정하기</h3>수업에서 배운 내용 중 하나를 질문으로 바꿉니다.</li><li><h3>작게 만들기</h3>파이썬으로 핵심 기능 하나부터 완성합니다.</li><li><h3>조건을 바꿔 비교하기</h3>숫자를 바꿔 실행하고 결과를 기록합니다.</li><li><h3>학교에서 발표하기</h3>수행평가, 탐구 발표, 정규 동아리에서 알아낸 점과 한계를 설명합니다.</li></ol>
+<p><b>학원이나 집에서 만든 결과물이 생기부에 그대로 적히지는 않습니다.</b> 학교 활동에서 활용하고 선생님이 직접 관찰한 내용이 기록의 바탕이 되며, 세부 기준은 학교에 확인해 주세요.</p>
+<p style="margin-top:12px">이 페이지는 휴대폰에서 바로 열리도록 만든 웹 체험판입니다. 학생은 핵심 기능을 담은 파이썬 버전부터 만들고, 실력에 맞춰 기능을 더해 갑니다.</p><p style="margin-top:22px"><a href="index.html#contact" style="display:inline-block;background:#ff5a2e;color:#17181c;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px">수업 상담 문의</a></p>
+</section>
+<div id="tip"></div>
+
+<script>{
+const $=i=>document.getElementById(i),H=window.claude?.hot,won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tip=$('tip');
+// 공통 그래프: 선 또는 막대 + 손가락/마우스를 대면 값 표시
+function plot(svg,o){const W=svg.clientWidth,Ht=+svg.getAttribute('height');if(!W)return;
+ const L=o.left??44,R=12,T=14,B=26,n=o.v.length,x=i=>L+(W-L-R)*(o.bars?(i+.5)/n:i/Math.max(1,(o.span||n)-1)),y=v=>T+(Ht-T-B)*(1-(v-o.min)/(o.max-o.min));
+ let s='';for(const t of o.ticks)s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${o.f(t)}</text>`;
+ for(const[i,t]of o.xt)s+=`<text x="${x(i)}" y="${Ht-6}" text-anchor="${o.bars?'middle':i==0?'start':i>=(o.span||n)-1?'end':'middle'}">${t}</text>`;
+ if(o.bars){const w=Math.max(1,(W-L-R)/n-2);o.v.forEach((v,i)=>s+=`<rect x="${x(i)-w/2}" y="${y(v)}" width="${w}" height="${Math.max(0,y(0)-y(v))}" rx="${Math.min(3,w/3)}" fill="var(${o.c})"/>`)}
+ else s+=`<path d="M${o.v.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="var(${o.c})" stroke-width="2" stroke-linejoin="round"/>`;
+ if(o.trend)s+=`<line x1="${x(0)}" x2="${x(n-1)}" y1="${y(o.trend[0])}" y2="${y(o.trend[1])}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ for(const m of o.marks||[])s+=`<circle cx="${x(m.i)}" cy="${y(o.v[m.i])}" r="6" fill="var(${m.c})" stroke="var(--panel)" stroke-width="2"/><text x="${x(m.i)}" y="${y(o.v[m.i])-11}" text-anchor="middle">${m.t}</text>`;
+ svg.innerHTML=s+`<line class="cur" y1="${T}" y2="${Ht-B}" stroke="var(--sub)" visibility="hidden"/>`;
+ const cur=svg.querySelector('.cur');
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),f=(e.clientX-r.left-L)/(W-L-R),i=Math.max(0,Math.min(n-1,o.bars?Math.floor(f*n):Math.round(f*((o.span||n)-1))));cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.setAttribute('visibility','visible');show(e,o.tip(i))};
+ svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');tip.style.display='none'}}
+function show(e,t){tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14)+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+'px'}
+
+// ── 감염병 확산
+const N=200,VW=600,VH=360,cv=$('cv'),cx=cv.getContext('2d');let P,vr,tick,hist,run=!calm,seen=true,last=null,seed=7;
+const vset=()=>{$('ochance').textContent=$('chance').value+'%';$('ostay').textContent=$('stay').value+'%';$('orec').textContent=$('rec').value+'일'};
+function vinit(){vr=rng(seed);tick=0;hist=[3];const st=$('stay').value/100;P=Array.from({length:N},(_,i)=>{const a=vr()*6.283;return{x:vr()*VW,y:vr()*VH,a,go:i<3||(i-3)/(N-3)>=st,s:i<3?1:0,t:0}})}
+function vstep(){const p=$('chance').value/100*.2,rec=$('rec').value*10;tick++;
+ for(const q of P){if(q.go){q.a+=(vr()-.5)*.5;q.x+=Math.cos(q.a)*2.5;q.y+=Math.sin(q.a)*2.5;if(q.x<6||q.x>VW-6){q.a=Math.PI-q.a;q.x=Math.max(6,Math.min(VW-6,q.x))}if(q.y<6||q.y>VH-6){q.a=-q.a;q.y=Math.max(6,Math.min(VH-6,q.y))}}}
+ const inf=P.filter(q=>q.s==1),nw=[];for(const q of P)if(!q.s)for(const k of inf)if((q.x-k.x)**2+(q.y-k.y)**2<256&&vr()<p){nw.push(q);break}
+ nw.forEach(q=>q.s=1);for(const k of inf)if(++k.t>=rec)k.s=2;
+ if(tick%10==0)hist.push(cnt(1));}
+const cnt=s=>P.filter(q=>q.s==s).length,over=()=>!cnt(1);
+function vdraw(){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth;if(!w)return;if(cv.width!=Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(w*d*.6)}
+ const k=cv.width/VW,cs=getComputedStyle(document.body),c=['--s1','--s2','--s3'].map(v=>{tip.style.color=`var(${v})`;return getComputedStyle(tip).color});tip.style.color='';
+ cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,VW,VH);
+ cx.globalAlpha=.16;cx.fillStyle=c[1];for(const q of P)if(q.s==1){cx.beginPath();cx.arc(q.x,q.y,16,0,7);cx.fill()}cx.globalAlpha=1;
+ for(const q of P){cx.fillStyle=c[q.s];cx.beginPath();cx.arc(q.x,q.y,5.5,0,7);cx.fill()}
+ $('nS').textContent=cnt(0)+'명';$('nI').textContent=cnt(1)+'명';$('nR').textContent=cnt(2)+'명';
+ $('vday').textContent=`${Math.floor(tick/10)}일째 감염자 수`;const sp=Math.max(40,hist.length);
+ plot($('vchart'),{v:hist,span:sp,min:0,max:200,ticks:[0,100,200],f:t=>t,left:32,xt:[[0,'0일'],[sp-1,sp-1+'일']],c:'--s2',tip:i=>`${i}일째\n감염 ${hist[i]}명`});
+ const pk=Math.max(...hist);$('vsum').textContent=`이번 최고 동시 감염자: ${pk}명`+(last?` · 지난 실행(이동 줄임 ${last.st}%): ${last.pk}명`:'');
+ $('vplay').textContent=over()?'다시 시작':run?'멈추기':'계속하기'}
+function restart(){if(P&&hist.length>5)last={pk:Math.max(...hist),st:P.st};seed++;vinit();P.st=$('stay').value;run=true;vdraw()}
+$('vplay').onclick=()=>{if(over())restart();else{run=!run;vdraw()}};$('vreset').onclick=restart;
+$('chance').oninput=$('rec').oninput=vset;$('stay').oninput=()=>{vset();restart()};
+let pt=0;const loop=t=>{if(run&&seen&&!over()&&t-pt>33){pt=t;vstep();vdraw()}requestAnimationFrame(loop)};
+const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+
+// ── 기온
+const C=[[1960, 11.19, 23.4, -2.34, 25],
+[1961, 11.09, 23.99, -4.06, 14],
+[1962, 10.74, 22.96, -1.67, 14],
+[1963, 10.11, 22.89, -5.12, 11],
+[1964, 11.0, 23.33, -2.47, 17],
+[1965, 10.3, 22.91, -3.61, 9],
+[1966, 10.62, 22.99, -3.6, 18],
+[1967, 10.57, 23.78, -5.27, 21],
+[1968, 10.73, 22.59, -2.68, 12],
+[1969, 9.62, 22.03, -4.09, 5],
+[1970, 10.39, 22.44, -2.98, 9],
+[1971, 10.49, 22.72, -2.38, 8],
+[1972, 10.88, 22.77, -1.2, 12],
+[1973, 11.17, 23.99, -1.42, 24],
+[1974, 10.22, 21.97, -2.32, 9],
+[1975, 11.45, 23.25, -2.04, 19],
+[1976, 10.35, 21.94, -1.27, 3],
+[1977, 11.12, 23.1, -2.97, 11],
+[1978, 11.32, 23.7, -1.77, 17],
+[1979, 11.12, 22.62, -0.54, 6],
+[1980, 9.73, 21.57, -4.42, 0],
+[1981, 9.8, 22.86, -5.01, 10],
+[1982, 11.46, 23.15, -1.87, 15],
+[1983, 11.12, 22.89, -2.62, 15],
+[1984, 10.03, 23.6, -5.66, 21],
+[1985, 10.22, 23.48, -5.21, 19],
+[1986, 9.87, 22.34, -4.57, 4],
+[1987, 10.73, 22.62, -2.2, 3],
+[1988, 10.96, 23.29, -2.0, 20],
+[1989, 11.77, 22.68, 0.21, 12],
+[1990, 11.54, 23.23, -1.57, 16],
+[1991, 10.9, 23.1, -2.14, 9],
+[1992, 11.08, 22.44, -0.74, 5],
+[1993, 10.64, 21.46, -1.52, 0],
+[1994, 11.97, 24.82, -1.18, 36],
+[1995, 10.85, 22.88, -1.85, 4],
+[1996, 10.73, 23.02, -2.06, 17],
+[1997, 11.18, 23.6, -1.59, 22],
+[1998, 12.21, 22.63, -0.12, 5],
+[1999, 11.6, 23.4, -1.13, 21],
+[2000, 11.12, 24.09, -2.13, 23],
+[2001, 11.08, 23.67, -4.13, 16],
+[2002, 11.22, 22.7, -0.45, 8],
+[2003, 11.42, 22.38, -1.4, 3],
+[2004, 11.73, 23.49, -0.88, 22],
+[2005, 10.84, 23.28, -3.71, 13],
+[2006, 11.72, 23.14, -0.86, 17],
+[2007, 11.86, 23.42, 0.29, 10],
+[2008, 11.65, 23.09, -1.62, 14],
+[2009, 11.4, 22.65, -1.23, 7],
+[2010, 10.84, 24.12, -3.01, 21],
+[2011, 10.74, 22.96, -3.49, 10],
+[2012, 10.88, 24.33, -3.88, 23],
+[2013, 10.88, 24.28, -3.27, 16],
+[2014, 11.9, 23.49, -1.55, 18],
+[2015, 12.23, 23.83, -0.46, 14],
+[2016, 12.13, 24.27, -1.26, 33],
+[2017, 11.47, 23.89, -2.36, 22],
+[2018, 11.11, 24.72, -3.5, 37],
+[2019, 11.86, 23.82, -1.2, 28],
+[2020, 11.61, 23.45, -0.51, 14],
+[2021, 11.99, 24.15, -1.58, 29],
+[2022, 11.4, 23.89, -3.56, 22],
+[2023, 12.2, 24.11, -1.29, 32],
+[2024, 12.91, 25.19, -0.56, 54],
+[2025, 12.76, 26.12, -1.77, 53]],items=[['연평균 기온','℃'],['여름 기온','℃'],['겨울 기온','℃'],['30도 이상인 날','일']];let ci=0;
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,ya=C.map(r=>r[1]);
+$('cdiff').textContent=(avg(ya.slice(-10))-avg(ya.slice(0,10))).toFixed(1);
+const lo=Math.min(...ya),hi=Math.max(...ya),mid=avg(ya),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+$('stripes').innerHTML=C.map(r=>{const t=r[1]<mid?(mid-r[1])/(mid-lo):(r[1]-mid)/(hi-mid);return`<i data-t="${r[0]}년 ${r[1].toFixed(1)}℃" style="background:rgb(${mix([232,232,230],r[1]<mid?[24,84,160]:[190,30,40],t)})"></i>`}).join('');
+$('stripes').onpointermove=e=>e.target.dataset.t&&show(e,e.target.dataset.t);$('stripes').onpointerleave=()=>tip.style.display='none';
+$('citems').innerHTML=items.map((t,i)=>`<button id="ci${i}" data-i="${i}">${t[0]}</button>`).join('');
+$('citems').onclick=e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.i;cdraw()}};$('start').oninput=()=>cdraw();
+$('ctable').innerHTML='<tr><th>연도<th>연평균<th>여름<th>겨울<th>30도↑</tr>'+C.map(r=>`<tr><td>${r[0]}<td>${r[1].toFixed(1)}<td>${r[2].toFixed(1)}<td>${r[3].toFixed(1)}<td>${r[4]}일</tr>`).join('');
+function cdraw(){const st=+$('start').value,d=C.filter(r=>r[0]>=st),v=d.map(r=>r[ci+1]),n=v.length,mx=(n-1)/2,mv=avg(v),sl=v.reduce((a,y,i)=>a+(i-mx)*(y-mv),0)/v.reduce((a,_,i)=>a+(i-mx)**2,0),u=items[ci][1],bars=ci==3;
+ $('ostart').textContent=st+'년';items.forEach((_,i)=>$('ci'+i).setAttribute('aria-pressed',i==ci));
+ const step=bars?20:ci==2?2:1,min=bars?0:Math.floor(Math.min(...v)/step)*step,max=Math.ceil((Math.max(...v)+.01)/step)*step,ticks=[];for(let t=min;t<=max;t+=step)ticks.push(t);
+ const xt=[];d.forEach((r,i)=>{if(r[0]%(n>40?20:10)==0&&n-1-i>7||i==n-1)xt.push([i,r[0]])});
+ plot($('cchart'),{v,bars,min,max,ticks,f:t=>t+u,left:50,xt,c:bars?'--s2':'--s1',trend:[mv-sl*mx,mv+sl*mx],tip:i=>`${d[i][0]}년\n${bars?v[i]:v[i].toFixed(1)}${u}`});
+ const f=x=>x.toFixed(1)+u;$('cnums').innerHTML=`<div>처음 10년 평균<b>${f(avg(v.slice(0,10)))}</b></div><div>최근 10년 평균<b>${f(avg(v.slice(-10)))}</b></div><div>10년마다(점선)<b>${sl>=0?'+':'−'}${Math.abs(sl*10).toFixed(bars?1:2)}${u}</b></div>`}
+
+// ── 모의 주식 (모두 가상)
+const co=[['한빛로봇',12000,.028],['바다식품',8000,.012],['구름게임즈',20000,.04]],good=['새 제품이 큰 인기를 얻고 있다는 소식','해외에서 큰 주문을 받았다는 소식'],bad=['신제품 출시가 늦어진다는 소식','원재료 가격이 올랐다는 소식'];let S;
+function sday(s){s.k++;const r=rng(s.k*7919+s.seed),g=()=>(r()+r()+r()+r()+r()+r()-3)/.707;let hit=-1,dir=0;if(s.k%6==0){hit=Math.floor(r()*3);dir=r()<.5?-1:1;s.news=`${s.k}일째 뉴스: ${co[hit][0]}, ${(dir>0?good:bad)[Math.floor(r()*2)]}`}
+ s.p.forEach((a,i)=>a.push(Math.max(500,Math.round(a[a.length-1]*(1+.0008+co[i][2]*g()+(i==hit?dir*.06:0))/10)*10)))}
+const px=i=>S.p[i][S.p[i].length-1];
+function trade(b,i,q){const c=px(i)*q;if(b){if(c>S.cash)return`현금이 부족해요. ${won(c)}이 필요합니다.`;S.cash-=c;S.n[i]+=q;S.cost[i]+=c}else{if(q>S.n[i])return`가진 주식은 ${S.n[i]}주예요.`;S.cost[i]*=1-q/S.n[i];S.cash+=c;S.n[i]-=q}S.log.push([S.k,i,b?1:0]);return`${S.k}일째, ${co[i][0]} ${q}주를 ${won(px(i))}에 ${b?'샀':'팔았'}어요.`}
+function snew(demo){S={seed:demo?21:Math.floor(Math.random()*1e6),k:0,p:co.map(c=>[c[1]]),cash:1e6,n:[0,0,0],cost:[0,0,0],log:[],sel:0,news:'뉴스는 6일마다 나와요.',msg:''};
+ for(let i=0;i<(demo?30:20);i++){sday(S);if(demo&&i==9)trade(1,0,30);if(demo&&i==17)trade(1,1,25)}S.msg=demo?'예시로 30일을 진행해 둔 화면이에요. 이어서 해보세요.':'새로 시작했어요. 지난 20일의 가격을 보고 골라보세요.'}
+function sdraw(){const tot=S.cash+S.n.reduce((a,n,i)=>a+n*px(i),0),r=(tot/1e6-1)*100,v=S.p[S.sel].slice(-61),off=S.p[S.sel].length-v.length,mn=Math.min(...v),mx=Math.max(...v),raw=(mx-mn||100)/3,m=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].find(k=>k*m>=raw)*m,min=Math.floor(mn/step)*step,max=Math.ceil((mx+step*.3)/step)*step,ticks=[];for(let t=min;t<=max;t+=step)ticks.push(t);
+ const sg=x=>x>0?'up':x<0?'down':'',pct=x=>(x>0?'▲ ':x<0?'▼ ':'')+Math.abs(x).toFixed(1)+'%';
+ $('snums').innerHTML=`<div>전체 자산<b>${won(tot)}</b></div><div>수익률<b class="${sg(r)}">${pct(r)}</b></div><div>남은 현금<b>${won(S.cash)}</b></div>`;
+ $('sname').textContent=`${co[S.sel][0]} ${won(px(S.sel))}`;
+ plot($('schart'),{v,min,max,ticks,left:58,f:t=>t.toLocaleString('ko-KR'),xt:[[0,off+'일'],[v.length-1,S.k+'일째']],c:'--s1',marks:S.log.filter(l=>l[1]==S.sel&&l[0]>=off).map(l=>({i:l[0]-off,c:l[2]?'--up':'--down',t:l[2]?'샀음':'팔았음'})),tip:i=>`${i+off}일째\n${won(v[i])}`});
+ $('snews').textContent=S.news;$('smsg').textContent=S.msg;
+ $('cos').innerHTML=co.map((c,i)=>{const a=S.p[i],d=(a[a.length-1]/a[a.length-2]-1)*100,g=S.n[i]?(S.n[i]*px(i)/S.cost[i]-1)*100:0;return`<button id="co${i}" data-i="${i}" aria-pressed="${i==S.sel}"><span>${c[0]}<br><small>${S.n[i]}주 보유${S.n[i]?` (${pct(g)})`:''}</small></span><span style="text-align:right">${won(px(i))}<br><small>오늘 ${pct(d)}</small></span></button>`}).join('')}
+const adv=n=>{while(n--)sday(S);S.msg='';sdraw()},ord=b=>{const q=Math.floor(+$('qty').value);S.msg=q>0?trade(b,S.sel,q):'수량을 1 이상으로 적어주세요.';sdraw()};
+$('cos').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;sdraw();$('co'+S.sel).focus()}};
+$('next').onclick=()=>adv(1);$('next10').onclick=()=>adv(10);$('buy').onclick=()=>ord(1);$('sell').onclick=()=>ord(0);$('sreset').onclick=()=>{snew(0);sdraw()};
+
+// ── 퀴즈: [과목, 문제, 보기, 정답 번호, 해설]
+const Q=[['수학','x² − 5x + 6 = 0의 두 근의 합은?',['−5','1','5','6'],2,'(x−2)(x−3)=0이므로 두 근은 2와 3이고, 합은 5입니다.'],
+['과학','광합성을 할 때 식물이 흡수하는 기체는?',['산소','이산화탄소','질소','수소'],1,'식물은 이산화탄소와 물로 포도당을 만들고 산소를 내보냅니다.'],
+['사회','공급은 그대로인데 수요가 늘면 가격은 보통 어떻게 될까?',['내린다','그대로다','알 수 없다','오른다'],3,'사려는 사람이 많아지면 가격은 오르는 방향으로 움직입니다.'],
+['정보','파이썬에서 print(7 // 2)의 결과는?',['3','3.5','4','1'],0,'//는 나눗셈의 몫을 구하는 기호입니다.'],
+['수학','60을 소인수분해하면?',['2 × 30','2² × 3 × 5','2 × 3² × 5','4 × 15'],1,'60 = 4 × 15 = 2² × 3 × 5입니다.'],
+['과학','질량 2kg인 물체에 10N의 힘이 작용하면 가속도는?',['2 m/s²','5 m/s²','12 m/s²','20 m/s²'],1,'가속도 = 힘 ÷ 질량 = 10 ÷ 2 = 5 m/s²입니다.'],
+['사회','우리나라에서 법률을 만드는 기관은?',['법원','정부','국회','헌법재판소'],2,'법률을 만드는 입법권은 국회에 있습니다.'],
+['정보','a = [1, 2, 3]일 때 a[0]의 값은?',['0','1','2','3'],1,'파이썬은 순서를 0부터 셉니다. a[0]은 첫 번째 값입니다.']];
+let z={list:Q.map((_,i)=>i),at:0,ans:{}};
+function qdraw(){const el=$('qapp');if(z.at>=z.list.length){const ok=z.list.filter(i=>z.ans[i]==Q[i][3]).length,sub=[...new Set(z.list.map(i=>Q[i][0]))],wr=z.list.filter(i=>z.ans[i]!=Q[i][3]);
+ el.innerHTML=`<div class="two"><div class="col"><h3 style="font-size:36px">${z.list.length}문제 중 ${ok}문제를 맞혔어요</h3><b>과목별 정답률</b>${sub.map(s=>{const a=z.list.filter(i=>Q[i][0]==s),g=a.filter(i=>z.ans[i]==Q[i][3]).length;return`<div class="bar">${s}<span><i style="width:${g/a.length*100}%"></i></span><b>${g}/${a.length}문제</b></div>`}).join('')}</div>
+ <div><h3>오답노트</h3>${wr.map(i=>`<div class="wrong"><b>${Q[i][1]}</b><br>내 답 ${Q[i][2][z.ans[i]]} → 정답 ${Q[i][2][Q[i][3]]}<br><span class="note">${Q[i][4]}</span></div>`).join('')||'<p>틀린 문제가 없어요.</p>'}</div></div><div class="row">${wr.length?'<button class="main" id="qwrong">틀린 문제만 다시</button>':''}<button id="qall">전체 다시 풀기</button></div>`;
+ if(wr.length)$('qwrong').onclick=()=>{z={list:wr,at:0,ans:{}};qdraw()};$('qall').onclick=()=>{z={list:Q.map((_,i)=>i),at:0,ans:{}};qdraw()};return}
+ const i=z.list[z.at],q=Q[i],a=z.ans[i],d=a!=null;
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><b>${q[0]}</b><span>${z.at+1} / ${z.list.length}</span></div><div class="prog"><i style="width:${(z.at+d)/z.list.length*100}%"></i></div><h3 style="font-size:28px">${q[1]}</h3><div class="opts">${q[2].map((o,k)=>`<button id="q${k}" data-k="${k}" ${d?'disabled':''} class="${d?k==q[3]?'ok':k==a?'no':'':''}">${o}${d?k==q[3]?' (정답)':k==a?' (내 답)':'':''}</button>`).join('')}</div><p role="status" style="min-height:52px">${d?`<b>${a==q[3]?'맞았어요.':'아쉬워요.'}</b> ${q[4]}`:''}</p><div class="row"><button class="main" id="qnext" ${d?'':'disabled'}>${z.at+1<z.list.length?'다음 문제':'결과 보기'}</button><button id="qdemo">예시 결과 보기</button></div>`;
+ el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(b&&!d){z.ans[i]=+b.dataset.k;qdraw();$('qnext').focus({preventScroll:true})}};
+ $('qnext').onclick=()=>{z.at++;qdraw()};$('qdemo').onclick=qdemo}
+const qdemo=()=>{z={list:Q.map((_,i)=>i),at:8,ans:{0:2,1:1,2:3,3:1,4:1,5:3,6:2,7:1}};qdraw()};
+
+const all=()=>{vdraw();cdraw();sdraw()};
+function begin(d){if(d?.S){S=d.S;z=d.z;ci=d.ci;for(const k in d.f)$(k).value=d.f[k]}else snew(1);
+ vset();vinit();P.st=$('stay').value;for(let i=0;i<120;i++)vstep();all();qdraw();requestAnimationFrame(loop)}
+H?.snapshot?.(()=>({S,z,ci,f:Object.fromEntries(['chance','stay','rec','start','qty'].map(k=>[k,$(k).value]))}));
+H?.ready?H.ready(begin):begin(H?.data);
+let ow=0;const ro=new ResizeObserver(()=>{if(innerWidth!=ow){ow=innerWidth;all()}});ro.observe(document.body);
+}</script></body></html>
