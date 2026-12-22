@@ -46,14 +46,11 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0}details p{padding:0 0 20px;color:var(--sub)}
 #teacher ul{margin:0;padding:0;list-style:none}#teacher li{padding:12px 0;border-top:1px solid var(--line)}
 /* 문의 */
-form{background:#fff;border-radius:14px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-label{font-weight:700;font-size:16px;display:grid;gap:6px;align-content:start}
-select,input,textarea{font:400 16px/1.5 inherit;font-family:inherit;font-size:16px;font-weight:400;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8c8e96;border-radius:8px;background:#fff;color:var(--ink)}
-.full{grid-column:1/-1}textarea{min-height:96px;resize:vertical}#out{min-height:190px;background:var(--soft)}
-.small{font-size:15px;color:var(--sub);font-weight:400}
+.talk{background:#fff;border-radius:14px;padding:clamp(22px,3vw,38px)}
+.talk ul{margin:14px 0 24px;padding-left:1.2em}.talk li{padding:4px 0}
 footer{background:var(--ink);color:#d3d4d9;padding:36px max(20px,calc((100% - 1180px)/2));font-size:15px;display:grid;gap:8px}
 footer .logo{color:#fff}
 [hidden]{display:none!important}
 @media(max-width:900px){.finder{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.who b{grid-column:1/-1}.who a{padding:10px;font-size:16px;background:#ffffff14}.steps,.works{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){header nav a:not(.btn){display:none}header .btn{min-height:44px;padding:8px 16px}.steps{grid-template-columns:minmax(0,1fr);gap:14px}form{grid-template-columns:minmax(0,1fr)}.works{gap:22px 14px}.works div{height:210px}.loop li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:620px){header nav a:not(.btn){display:none}header .btn{min-height:44px;padding:8px 16px}.steps{grid-template-columns:minmax(0,1fr);gap:14px}.works{gap:22px 14px}.works div{height:210px}.loop li{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
